@@ -1,0 +1,336 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #f0f4f8;
+    --bg-secondary: #ffffff;
+    --text-primary: #1a202c;
+    --text-secondary: #4a5568;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+}
+
+[data-theme="dark"] {
+    --bg-primary: #1a202c;
+    --bg-secondary: #2d3748;
+    --text-primary: #f7fafc;
+    --text-secondary: #cbd5e0;
+    --border: #4a5568;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header h1 {
+    font-size: 28px;
+}
+
+.theme-toggle button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.theme-toggle button:hover {
+    background-color: var(--accent-hover);
+}
+
+section {
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+section h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+    color: var(--accent);
+}
+
+.pipeline-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.pipeline-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pipeline-card {
+    background-color: var(--bg-primary);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    width: 180px;
+    border: 2px solid var(--border);
+}
+
+.pipeline-card.highlight {
+    border-color: var(--accent);
+    background-color: #e0e7ff;
+}
+
+.pipeline-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.pipeline-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.arrow {
+    font-size: 32px;
+    color: var(--text-secondary);
+    margin: 10px 0;
+}
+
+.pipeline-merge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.propagation-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.propagation-box {
+    padding: 30px;
+    border: 3px solid;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.grandparent {
+    background-color: #fee2e2;
+    border-color: var(--danger);
+    width: 300px;
+}
+
+.parent {
+    background-color: #fef3c7;
+    border-color: var(--warning);
+    margin-top: 20px;
+}
+
+.child {
+    background-color: #d1fae5;
+    border-color: var(--success);
+    margin-top: 20px;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.propagation-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.propagation-controls button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+}
+
+.console-log {
+    background-color: #1a202c;
+    color: #10b981;
+    padding: 15px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 500px;
+    font-family: 'Courier New', monospace;
+}
+
+.console-log h4 {
+    margin-bottom: 10px;
+}
+
+.console-log ul {
+    list-style-type: none;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.add-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--success);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.add-btn:hover {
+    opacity: 0.9;
+}
+
+.controls-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.counters {
+    display: flex;
+    gap: 30px;
+    font-size: 18px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filters input, .filters select, .filters button {
+    padding: 8px 15px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.filters button {
+    background-color: var(--danger);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.tasks-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.task-card {
+    background-color: var(--bg-primary);
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-card.completed {
+    opacity: 0.7;
+    border-left-color: var(--success);
+    text-decoration: line-through;
+}
+
+.task-info h3 {
+    margin-bottom: 5px;
+}
+
+.task-info .category {
+    font-size: 14px;
+    color: var(--text-secondary);
+    background-color: var(--bg-secondary);
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.task-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.task-actions button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.edit-btn {
+    background-color: var(--warning);
+    color: white;
+}
+
+.complete-btn {
+    background-color: var(--success);
+    color: white;
+}
+
+.delete-btn {
+    background-color: var(--danger);
+    color: white;
+}

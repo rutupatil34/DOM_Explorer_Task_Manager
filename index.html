@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Explorer - Interactive Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+    <div class="container">
+        <header class="header">
+            <h1>DOM Explorer - Task Manager</h1>
+            <div class="theme-toggle">
+                <button id="themeBtn">Dark Mode</button>
+            </div>
+        </header>
+
+        <section class="pipeline-section">
+            <h2>Browser Rendering Pipeline</h2>
+            <div class="pipeline-container">
+                <div class="pipeline-column">
+                    <div class="pipeline-card">
+                        <h3>HTML</h3>
+                        <p>HTML Document</p>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="pipeline-card">
+                        <h3>Parsing</h3>
+                        <p>Parse HTML</p>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="pipeline-card">
+                        <h3>Tokenization</h3>
+                        <p>Break into tokens</p>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="pipeline-card">
+                        <h3>DOM Tree</h3>
+                        <p>Document Object Model</p>
+                    </div>
+                </div>
+                <div class="pipeline-column">
+                    <div class="pipeline-card">
+                        <h3>CSS</h3>
+                        <p>CSS Styles</p>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="pipeline-card">
+                        <h3>CSSOM Tree</h3>
+                        <p>CSS Object Model</p>
+                    </div>
+                </div>
+            </div>
+            <div class="pipeline-merge">
+                <div class="arrow">+</div>
+                <div class="pipeline-card highlight">
+                    <h3>Render Tree</h3>
+                    <p>DOM + CSSOM = Visual Output</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Propagation Demonstration -->
+        <section class="propagation-section">
+            <h2>Event Propagation Demonstration</h2>
+            <div class="propagation-container">
+                <div class="propagation-box grandparent" id="grandparent">
+                    Grandparent
+                    <div class="propagation-box parent" id="parent">
+                        Parent
+                        <button class="propagation-btn child" id="childBtn">Child Button</button>
+                    </div>
+                </div>
+                <div class="propagation-controls">
+                    <button id="bubbleBtn">Test Bubbling</button>
+                    <button id="captureBtn">Test Capturing</button>
+                    <button id="clearLogsBtn">Clear Logs</button>
+                </div>
+                <div class="console-log" id="consoleLog">
+                    <h4>Console Output:</h4>
+                    <ul id="logList"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task Creation Form -->
+        <section class="task-form-section">
+            <h2>Create New Task</h2>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="taskTitle">Task Title:</label>
+                    <input type="text" id="taskTitle" placeholder="Enter task title..." required>
+                </div>
+                <div class="form-group">
+                    <label for="taskCategory">Category:</label>
+                    <select id="taskCategory" required>
+                        <option value="work">Work</option>
+                        <option value="personal">Personal</option>
+                        <option value="study">Study</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="add-btn">Add Task</button>
+            </form>
+        </section>
+
+        <!-- Bonus Features -->
+        <section class="controls-section">
+            <div class="counters">
+                <span>Pending: <strong id="pendingCount">0</strong></span>
+                <span>Completed: <strong id="completedCount">0</strong></span>
+            </div>
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="Search tasks...">
+                <select id="filterCategory">
+                    <option value="all">All Categories</option>
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="study">Study</option>
+                    <option value="other">Other</option>
+                </select>
+                <button id="clearAllBtn">Clear All Tasks</button>
+            </div>
+        </section>
+
+        <!-- Tasks Container -->
+        <section class="tasks-section">
+            <h2>Tasks</h2>
+            <div class="tasks-container" id="tasksContainer"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
